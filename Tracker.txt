@@ -1,0 +1,133 @@
+//Tracker code easy logic
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Tracker.css">
+  </head>
+  <body>
+    <div class="Header">
+        <h3>Expense Tracker</h3>
+    </div>
+     <div class="form">
+      <div class="form-floating inputs dateInput">
+        <input type="date" class="form-control amountInput" id="floatingInput" placeholder="name@example.com">
+        <label for="floatingInput">Date</label>
+      </div>
+        <div class="form-floating inputs amountInput">
+            <input type="email" class="form-control amountInput" id="floatingInput" placeholder="name@example.com">
+            <label for="floatingInput">Amount</label>
+          </div>
+          <select class="form-select inputs transactionType" aria-label="Default select example">
+            <option selected> Transaction Type</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+         
+          <button class="btn btn-small" id="login-btn" onclick="addRow()">+</button>
+     </div>
+     <div class="cards mt-4">
+        <div class="card" style="width: 18rem;">
+            <div class="card-body">
+              <h3 class="card-title m-0">Total Income
+                <img src="images/output-onlinepngtools.png" alt="income" width="35px" class="income-icon">
+              </h3>
+               <h2 class="m-0">₹
+               <span class="income">0</span>
+            </h2>
+            </div>
+          </div>
+          <div class="card" style="width: 18rem;">
+            <div class="card-body">
+              <h3 class="card-title m-0">Total Expense
+                <img src="images/output-onlinepngtools3.png" alt="income" width="35px" class="income-icon">
+
+              </h3>
+               <h2 class="m-0">₹
+               <span class="expense">0</span>
+            </h2>
+            </div>
+          </div>
+          <div class="card" style="width: 18rem;">
+            <div class="card-body">
+              <h3 class="card-title m-0">Balance
+                <img src="images/balance2.png" alt="income" width="30px" class="income-icon">
+              </h3>
+               <h2 class="m-0">₹
+               <span class="balance">0</span>
+            </h2>
+            </div>
+          </div>
+     </div>
+     <table class="transaction-table mt-3" id="table"> 
+        <tr id="header-row">
+            <th>Amount</th>
+            <th>Transaction Type</th>
+            <th>Transaction Date</th>
+            <th>Action</th>
+        </tr>
+        <tr>
+          <td>10,499</td>
+          <td>Expense</td>
+          <td>05-05-2025</td>
+          <td>
+          <button class="btn btn-md delete-button">
+            <img src="images/bin.png" alt="delete" width="20px" class="delete-icon">
+          </button>
+          </td>  
+        </tr>
+      
+        
+     </table>
+     <script>
+      let table=document.getElementById('table');
+    function addRow(){
+
+      //importing ,accessing all the classnames and ids
+      let date=document.getElementsByClassName('dateInput')[0].value;
+      let amount=document.getElementsByClassName('amountInput')[0].value;
+      let transactionType=document.getElementsByClassName('transactionType')[0].value;
+
+      //creating new rows and data in the table
+      let row=document.createElement('tr');
+      let amountCell=document.createElement('td');
+      amountCell.innerText=amount;
+
+      let transactionTypeCell=document.createElement('td');
+      transactionTypeCell.innerText=transactionType;
+
+      let dateCell=document.createElement('td');
+      dateCell.innerText=date;
+     //delete button 
+      let binCell=document.createElement('td');
+
+      let deleteButton=document.createElement('button');
+      let binImage=document.createElement('img');
+       
+      binImage.src='images/bin.png';
+      binImage.style.width='25px';
+      binImage.style.height='25px';
+
+      deleteButton.appendChild(binImage);
+      binCell.appendChild(deleteButton);
+
+      //appending table data to row
+      row.appendChild(amountCell);
+      row.appendChild(transactionTypeCell);
+      row.appendChild(dateCell);
+      row.appendChild(binCell);
+      //
+      table.appendChild(row);
+    }
+    </script> 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.min.js" integrity="sha384-RuyvpeZCxMJCqVUGFI0Do1mQrods/hhxYlcVfGPOfQtPJh0JCw12tUAZ/Mv10S7D" crossorigin="anonymous"></script>
+  </body>
+</html>
